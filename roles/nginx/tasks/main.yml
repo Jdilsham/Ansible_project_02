@@ -1,0 +1,24 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: yes
+
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: "{{ nginx_package }}"
+    state: present
+  notify: restart nginx
+
+- name: Allow HTTP Traffic
+  community.general.ufw:
+    rule: allow
+    port: "{{ nginx_port }}"
+    proto: tcp
+
+- name: Copy custom index.html
+  ansible.builtin.copy:
+    src: index.html
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: "0644"

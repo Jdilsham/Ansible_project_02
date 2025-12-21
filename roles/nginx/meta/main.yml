@@ -1,0 +1,8 @@
+---
+galaxy_info:
+  role_name: nginx
+  author: janitha-dilsham
+  description: An Ansible role to install and configure Nginx web server
+  min_ansible_version: "2.14"
+  license: MIT-0
+  
